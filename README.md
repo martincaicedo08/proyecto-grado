@@ -52,7 +52,33 @@ No se requiere instalar nada. Cada notebook se abre en Google Colab con un clic 
 **Pasos:**
 1. Hacer clic en el botón **Open in Colab** del notebook.
 2. En Colab: *Entorno de ejecución → Ejecutar todas* (si aparece una advertencia, elegir *Ejecutar de todas formas*).
-3. Los notebooks deben ejecutarse en orden (01 → 02).
+3. Los notebooks siguen el orden 01 → 05. Cada uno lee sus entradas desde este repositorio, por lo que también pueden ejecutarse por separado.
+
+**Requisitos particulares:**
+- `03`: se recomienda GPU en Colab (*Entorno de ejecución → Cambiar tipo de entorno de ejecución → T4 GPU*).
+- `04`: requiere un proyecto de Google Cloud con BigQuery (funciona en el sandbox gratuito, sin tarjeta). Cambiar la variable `PROYECTO` por el ID del proyecto propio.
+
+## Diseño de la evaluación
+
+- **Variable objetivo:** nivel de servicio diario (% de llamadas contestadas en 20 s).
+- **Desviación del SLA:** día con nivel de servicio < 70% (meta 70/20).
+- **Semáforo de alertas:** verde ≥ 75%, amarilla 70–75% (alerta preventiva), roja < 70%. Sensibilidad con banda de 10 pp (amarilla 70–80%).
+- **Backtesting con origen móvil:** 126 ventanas, horizonte de 7 días, 882 días evaluados (mismas ventanas para todos los modelos).
+- **Modelos de referencia:** media móvil de 7 días, último valor y mismo día de la semana anterior.
+
+## Resultados principales
+
+| Modelo | MAE (pp) | RMSE (pp) | Cobertura intervalo 80% | F1 detección (banda 5 pp) |
+|---|---|---|---|---|
+| **TimesFM 2.5** | **11,75** | **15,97** | **77,4%** | **74,3%** |
+| ARIMA_PLUS | 12,53 | 16,77 | 62,2% | 71,6% |
+| Media móvil 7 días | 12,36 | 16,89 | — | 72,3% |
+
+- TimesFM supera significativamente a ARIMA_PLUS y a la media móvil (prueba de Diebold-Mariano, p < 0,01).
+- ARIMA_PLUS no presenta diferencia significativa frente a la media móvil de 7 días.
+- Ningún modelo anticipa el inicio de choques abruptos; ARIMA_PLUS se ajusta más rápido dentro de las crisis.
+
+Detalle completo en `notebooks/05_comparacion_modelos.ipynb` y en la carpeta `results/`.
 
 ## Supuestos y limitaciones
 
@@ -62,7 +88,7 @@ No se requiere instalar nada. Cada notebook se abre en Google Colab con un clic 
 
 ## Herramientas
 
-Python · pandas · Google Colab · TimesFM · BigQuery ML (ARIMA_PLUS)
+Python · pandas · NumPy · SciPy · statsmodels · matplotlib · Google Colab · TimesFM 2.5 · BigQuery ML (ARIMA_PLUS)
 
 ## Licencia
 
