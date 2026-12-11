@@ -1,0 +1,4 @@
+,VP,FP,FN,VN,Precisión_%,Sensibilidad_%,F1_%,Exactitud_%
+Alerta si pronóstico < 70% (sin banda),312.0,148.0,105.0,317.0,67.83,74.82,71.15,71.32
+Alerta si pronóstico < 75% (banda 5 pp),352.0,214.0,65.0,251.0,62.19,84.41,71.62,68.37
+Alerta si pronóstico < 80% (banda 10 pp),386.0,264.0,31.0,201.0,59.38,92.57,72.35,66.55
