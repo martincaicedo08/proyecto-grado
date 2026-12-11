@@ -1,2 +1,59 @@
-# proyecto-grado
-Evaluación del modelo fundacional TimesFM y del modelo estadístico ARIMA_PLUS (BigQuery ML) para anticipar desviaciones del nivel de servicio (SLA) en operaciones BPO, usando series diarias de un call center (Kaggle). Proyecto aplicado – UNAD.
+# Evaluación del modelo fundacional TimesFM y del modelo estadístico ARIMA_PLUS para anticipar desviaciones del SLA en operaciones BPO
+
+Proyecto aplicado · Universidad Nacional Abierta y a Distancia (UNAD)
+
+## Objetivo
+
+Comparar el desempeño del modelo fundacional para series temporales **TimesFM** (aprendizaje profundo basado en Transformers) y del modelo estadístico **ARIMA_PLUS** (BigQuery ML) para anticipar desviaciones del nivel de servicio (SLA) en una operación de call center, como caso representativo de operaciones BPO.
+
+## Datos
+
+| Elemento | Detalle |
+|---|---|
+| Fuente | *Call Center Data – Call Center Daily Performance* ([Kaggle](https://www.kaggle.com/datasets/satvicoder/call-center-data)), publicado por satvicoder |
+| Licencia | CC0: Public Domain |
+| Granularidad | Diaria, 1.251 días consecutivos |
+| Variables originales | Llamadas entrantes, contestadas, abandonadas, tasa de respuesta, velocidad de respuesta (ASA), duración promedio de conversación, tiempo de espera y nivel de servicio (20 s) |
+
+### Variables derivadas
+
+| Variable | Cálculo |
+|---|---|
+| `tasa_abandono` | abandonadas ÷ entrantes × 100 |
+| `carga_horas_conversacion` | contestadas × duración promedio ÷ 3600 |
+| `intensidad_erlang` | entrantes × duración promedio ÷ (horas de operación × 3600) |
+| `agentes_requeridos_erlang_c` | mínimo de agentes para cumplir 80/20 según Erlang C |
+| `fecha_sintetica` | fecha consecutiva asignada a cada día (ver supuestos) |
+
+## Estructura del repositorio
+
+```
+proyecto-grado/
+├── data/
+│   ├── raw/           # Base original de Kaggle
+│   └── processed/     # Base preparada para el modelado
+├── notebooks/         # Notebooks de Google Colab
+├── results/           # Pronósticos, métricas y gráficas
+└── docs/              # Documentos de las fases del proyecto
+```
+
+## Cómo reproducir
+
+1. Abrir el notebook en Google Colab:
+   [`notebooks/01_preparacion_datos.ipynb`](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/01_preparacion_datos.ipynb)
+2. Ejecutar todas las celdas (*Entorno de ejecución → Ejecutar todas*).
+3. El notebook lee la base original desde este repositorio, aplica las transformaciones, valida los datos y genera `call_center_preparada.csv`.
+
+## Supuestos y limitaciones
+
+- **Fecha sintética:** la base original no incluye fechas. Se verificó que las filas corresponden a días consecutivos por un ciclo semanal estable (un día de bajo volumen cada 7 filas). Se asignaron fechas desde el 2022-01-05; **no corresponden a fechas reales**.
+- **Erlang C:** se asumió un horario de 10 h de operación por día y llegadas uniformes dentro del día, por lo que la estimación de agentes tiende a ser conservadora. Erlang C no modela abandonos.
+- **AHT:** la base solo incluye duración promedio de conversación, que se usa como aproximación del tiempo medio de atención (no incluye espera en línea ni trabajo posterior a la llamada).
+
+## Herramientas
+
+Python · pandas · Google Colab · TimesFM · BigQuery ML (ARIMA_PLUS)
+
+## Licencia
+
+Código bajo licencia MIT. Los datos conservan su licencia original (CC0).
