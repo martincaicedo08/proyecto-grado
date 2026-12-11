@@ -39,10 +39,17 @@ proyecto-grado/
 
 ## Cómo reproducir
 
-1. Abrir el notebook en Google Colab:
-   [`notebooks/01_preparacion_datos.ipynb`](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/01_preparacion_datos.ipynb)
-2. Ejecutar todas las celdas (*Entorno de ejecución → Ejecutar todas*).
-3. El notebook lee la base original desde este repositorio, aplica las transformaciones, valida los datos y genera `call_center_preparada.csv`.
+No se requiere instalar nada. Cada notebook se abre en Google Colab con un clic y lee los datos directamente de este repositorio.
+
+| Notebook | Descripción | Abrir |
+|---|---|---|
+| `01_preparacion_datos.ipynb` | Transforma la base original en la base preparada (formatos, variables derivadas, Erlang C, fecha sintética) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/01_preparacion_datos.ipynb) |
+| `02_analisis_exploratorio.ipynb` | Estadística descriptiva, ciclo semanal, cumplimiento del SLA, correlaciones, estacionariedad | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/02_analisis_exploratorio.ipynb) |
+
+**Pasos:**
+1. Hacer clic en el botón **Open in Colab** del notebook.
+2. En Colab: *Entorno de ejecución → Ejecutar todas* (si aparece una advertencia, elegir *Ejecutar de todas formas*).
+3. Los notebooks deben ejecutarse en orden (01 → 02).
 
 ## Supuestos y limitaciones
 
