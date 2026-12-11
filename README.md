@@ -22,7 +22,7 @@ Comparar el desempeño del modelo fundacional para series temporales **TimesFM**
 | `tasa_abandono` | abandonadas ÷ entrantes × 100 |
 | `carga_horas_conversacion` | contestadas × duración promedio ÷ 3600 |
 | `intensidad_erlang` | entrantes × duración promedio ÷ (horas de operación × 3600) |
-| `agentes_requeridos_erlang_c` | mínimo de agentes para cumplir 80/20 según Erlang C |
+| `agentes_requeridos_erlang_c` | mínimo de agentes para cumplir 80/20 según Erlang C (referencia clásica de dimensionamiento; variable descriptiva, no se usa en los modelos) |
 | `fecha_sintetica` | fecha consecutiva asignada a cada día (ver supuestos) |
 
 ## Estructura del repositorio
@@ -83,7 +83,7 @@ Detalle completo en `notebooks/05_comparacion_modelos.ipynb` y en la carpeta `re
 ## Supuestos y limitaciones
 
 - **Fecha sintética:** la base original no incluye fechas. Se verificó que las filas corresponden a días consecutivos por un ciclo semanal estable (un día de bajo volumen cada 7 filas). Se asignaron fechas desde el 2022-01-05; **no corresponden a fechas reales**.
-- **Erlang C:** se asumió un horario de 10 h de operación por día y llegadas uniformes dentro del día, por lo que la estimación de agentes tiende a ser conservadora. Erlang C no modela abandonos.
+- **Erlang C:** se asumió un horario de 10 h de operación por día y llegadas uniformes dentro del día; al no capturar los picos horarios, la estimación tiende a subestimar los agentes necesarios. Erlang C no modela abandonos.
 - **AHT:** la base solo incluye duración promedio de conversación, que se usa como aproximación del tiempo medio de atención (no incluye espera en línea ni trabajo posterior a la llamada).
 
 ## Herramientas
