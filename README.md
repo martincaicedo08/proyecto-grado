@@ -90,6 +90,8 @@ Detalle completo en `notebooks/05_comparacion_modelos.ipynb` y en la carpeta `re
 
 Python · pandas · NumPy · SciPy · statsmodels · matplotlib · Google Colab · TimesFM 2.5 · BigQuery ML (ARIMA_PLUS)
 
+Documentos del proyecto: [Resumen](docs/01_resumen.md) · [Resultados](docs/02_resultados.md) · [Discusión](docs/03_discusion.md) · [Conclusiones](docs/04_conclusiones.md)
+
 ## Licencia
 
 Código bajo licencia MIT. Los datos conservan su licencia original (CC0).
