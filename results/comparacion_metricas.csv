@@ -1,0 +1,6 @@
+Modelo,MAE,RMSE,Sesgo,Mejora MAE vs media móvil (%),Cobertura intervalo 80% (%),Ancho medio intervalo (pp)
+TimesFM,11.75,15.97,1.36,4.92,77.44,34.91
+ARIMA_PLUS,12.53,16.77,-0.17,-1.39,62.24,25.51
+Media móvil 7 días,12.36,16.89,-0.21,0.0,,
+Último valor,13.57,18.41,-0.01,-9.8,,
+Mismo día sem. anterior,14.92,19.6,-0.21,-20.77,,

@@ -1,0 +1,7 @@
+Comparación,Pérdida,Estadístico DM,p-valor,"Conclusión (α = 0,05)"
+TimesFM vs ARIMA_PLUS,abs,-3.6102,0.0003,TimesFM es mejor
+TimesFM vs ARIMA_PLUS,cuadrática,-2.8511,0.0044,TimesFM es mejor
+TimesFM vs Media móvil 7 días,abs,-2.6986,0.007,TimesFM es mejor
+TimesFM vs Media móvil 7 días,cuadrática,-3.0722,0.0021,TimesFM es mejor
+ARIMA_PLUS vs Media móvil 7 días,abs,0.7546,0.4505,Sin diferencia significativa
+ARIMA_PLUS vs Media móvil 7 días,cuadrática,-0.4327,0.6652,Sin diferencia significativa

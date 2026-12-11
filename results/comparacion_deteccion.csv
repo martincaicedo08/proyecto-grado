@@ -1,0 +1,16 @@
+Criterio,Modelo,Precisión %,Sensibilidad %,F1 %,Falsas alarmas,Desviaciones no anticipadas
+sin banda (<70%),TimesFM,68.5,72.4,70.4,139,115
+sin banda (<70%),ARIMA_PLUS,67.8,74.8,71.2,148,105
+sin banda (<70%),Media móvil 7 días,67.6,76.0,71.6,152,100
+sin banda (<70%),Último valor,70.0,72.9,71.4,130,113
+sin banda (<70%),Mismo día sem. anterior,66.5,67.6,67.1,142,135
+banda 5 pp (<75%),TimesFM,64.6,87.5,74.3,200,52
+banda 5 pp (<75%),ARIMA_PLUS,62.2,84.4,71.6,214,65
+banda 5 pp (<75%),Media móvil 7 días,63.0,84.7,72.3,207,64
+banda 5 pp (<75%),Último valor,67.6,80.6,73.5,161,81
+banda 5 pp (<75%),Mismo día sem. anterior,62.5,76.7,68.9,192,97
+banda 10 pp (<80%),TimesFM,60.6,93.3,73.5,253,28
+banda 10 pp (<80%),ARIMA_PLUS,59.4,92.6,72.4,264,31
+banda 10 pp (<80%),Media móvil 7 días,60.4,94.2,73.6,258,24
+banda 10 pp (<80%),Último valor,63.9,85.9,73.3,202,59
+banda 10 pp (<80%),Mismo día sem. anterior,60.5,85.6,70.9,233,60
