@@ -34,7 +34,7 @@ proyecto-grado/
 │   └── processed/     # Base preparada para el modelado
 ├── notebooks/         # Notebooks de Google Colab
 ├── results/           # Pronósticos, métricas y gráficas
-└── docs/              # Documentos de las fases del proyecto
+└── docs/              # Resumen, resultados, discusión y conclusiones
 ```
 
 ## Cómo reproducir
@@ -80,6 +80,15 @@ No se requiere instalar nada. Cada notebook se abre en Google Colab con un clic 
 
 Detalle completo en `notebooks/05_comparacion_modelos.ipynb` y en la carpeta `results/`.
 
+## Documentos del proyecto
+
+| Documento | Contenido |
+|---|---|
+| [📄 Resumen](docs/01_resumen.md) | Resumen y *abstract* del proyecto, con palabras clave |
+| [📊 Resultados](docs/02_resultados.md) | Precisión del pronóstico, prueba de Diebold-Mariano, calibración, detección de desviaciones y crisis |
+| [💬 Discusión](docs/03_discusion.md) | Interpretación de los resultados, implicaciones para la operación, limitaciones y trabajo futuro |
+| [✅ Conclusiones](docs/04_conclusiones.md) | Conclusiones del proyecto frente al objetivo |
+
 ## Supuestos y limitaciones
 
 - **Fecha sintética:** la base original no incluye fechas. Se verificó que las filas corresponden a días consecutivos por un ciclo semanal estable (un día de bajo volumen cada 7 filas). Se asignaron fechas desde el 2022-01-05; **no corresponden a fechas reales**.
@@ -89,8 +98,6 @@ Detalle completo en `notebooks/05_comparacion_modelos.ipynb` y en la carpeta `re
 ## Herramientas
 
 Python · pandas · NumPy · SciPy · statsmodels · matplotlib · Google Colab · TimesFM 2.5 · BigQuery ML (ARIMA_PLUS)
-
-Documentos del proyecto: [Resumen](docs/01_resumen.md) · [Resultados](docs/02_resultados.md) · [Discusión](docs/03_discusion.md) · [Conclusiones](docs/04_conclusiones.md)
 
 ## Licencia
 
