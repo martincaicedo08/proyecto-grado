@@ -45,6 +45,7 @@ No se requiere instalar nada. Cada notebook se abre en Google Colab con un clic 
 |---|---|---|
 | `01_preparacion_datos.ipynb` | Transforma la base original en la base preparada (formatos, variables derivadas, Erlang C, fecha sintética) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/01_preparacion_datos.ipynb) |
 | `02_analisis_exploratorio.ipynb` | Estadística descriptiva, ciclo semanal, cumplimiento del SLA, correlaciones, estacionariedad | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/02_analisis_exploratorio.ipynb) |
+| `03_pronostico_timesfm.ipynb` | Pronóstico con el modelo fundacional TimesFM 2.5 (backtesting de 126 ventanas, horizonte 7 días) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/martincaicedo08/proyecto-grado/blob/main/notebooks/03_pronostico_timesfm.ipynb) |
 
 **Pasos:**
 1. Hacer clic en el botón **Open in Colab** del notebook.
